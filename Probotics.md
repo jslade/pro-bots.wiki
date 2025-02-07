@@ -62,3 +62,25 @@ emote := { message, color
   }
 }
 ```
+
+flow control
+```
+while true {
+  if me.energy < 10 {
+    rest 5
+  }
+  if inspect.crystals.count > 0 {
+    harvest
+  }
+  if (inspect front).crystals {
+    move
+  } else if (inspect left).crystals {
+    turn left
+    move
+  } else if (inspect right).crystals {
+    turn right
+    move
+  }
+}
+
+```
