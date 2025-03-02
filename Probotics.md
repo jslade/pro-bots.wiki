@@ -2,6 +2,8 @@
 
 a custom scripting language used in the game -- the point of the game, really.
 
+NB: Most of what is described in the `Principles` section below is what I actually implemented. The biggest difference is with "simple commands", i.e. calling functions without `()` -- I haven't gotten that to work with the grammar yet.
+
 # Principles
 
 It is single-line, command oriented -- a la bash. Interactive command-line is the initial starting point
