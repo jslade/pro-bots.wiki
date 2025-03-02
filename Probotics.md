@@ -2,7 +2,14 @@
 
 a custom scripting language used in the game -- the point of the game, really.
 
-NB: Most of what is described in the `Principles` section below is what I actually implemented. The biggest difference is with "simple commands", i.e. calling functions without `()` -- I haven't gotten that to work with the grammar yet.
+[[Probotics-Reference]]
+
+## Vision vs Reality
+NB: The rest of this page presents the original vision of what the language was meant to be. Most of what is described below is what I actually implemented.
+
+The biggest difference is with "simple commands", i.e. calling functions without `()` -- I haven't gotten that to work with the grammar yet.
+
+See the [[Probotics-Reference]] for details on what is actually implemented
 
 # Principles
 
