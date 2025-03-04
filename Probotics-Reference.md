@@ -10,9 +10,38 @@ Description of the [[Probotics]] language: syntax, built-in commands, caveats
 
 Returns a list of all of the built-in commands
 
+## collect
+
+`collect()`
+
+Gather crystals from the current space:
+- if there are crystals present
+- if the player has sufficient energy
+
+If collection is successful, the return value will be `true`. If collection can't be done (no crystals, or not enough energy), return value will be `false`
+ 
+### What are crystals?
+
+Crystals are good for two things:
+- Increasing energy recovery rate
+- Giving to others (see `give()`)
+
+As long as the player has non-zero crystal count (see `me.crystals`), the rate at which energy is recovered (while idle) is significantly increased. But crystals are also consumed in the process (acting like fuel), so it's a balance
+
+### Where are crystals?
+
+The lighter the color of a cell in the grid / map, the more crystals it has. Higher crystal count also means faster / easier to collect. Look at `inspect()` to see the crystal count for a given location.
+
+## give
+
+`give(amount, to_whom)`
+
+Give an amount of crystals to another player
+- the target player must be immediately in front of the current player, and they most be facing each other (opposite orientation)
+- 
 ## inspect
 
-- `inspect(x,y)`
+- `inspect(x, y)`
 
 Gives information about the grid cell at a specific location, e.g.:
 ```go
@@ -58,6 +87,7 @@ Note: The `dir` parameter should be a string value, e.g. "forward". For convenie
 - `backward := "backward"`
 
 That allows writing `move(left)` instead of `move("left")`, which is just more convenient, especially why typing commands in the terminal
+
 
 
  
