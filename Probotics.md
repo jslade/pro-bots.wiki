@@ -2,7 +2,8 @@
 
 a custom scripting language used in the game -- the point of the game, really.
 
-[[Probotics-Reference]]
+- [Getting Started](Probotics-Getting-Started)
+- [Language Reference](Probotics-Reference)
 
 ## Vision vs Reality
 NB: The rest of this page presents the original vision of what the language was meant to be. Most of what is described below is what I actually implemented.
