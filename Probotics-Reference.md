@@ -6,13 +6,13 @@ Description of the [[Probotics]] language: syntax, built-in commands, caveats
 
 ## builtins
 
-`builtins()`
+Usage: `builtins()`
 
 Returns a list of all of the built-in commands
 
 ## collect
 
-`collect()`
+Usage: `collect()`
 
 Gather crystals from the current space:
 - if there are crystals present
@@ -34,14 +34,30 @@ The lighter the color of a cell in the grid / map, the more crystals it has. Hig
 
 ## give
 
-`give(amount, to_whom)`
+Usage: `give(amount, to_whom)`
+- `amount`: integer value of number of crystals
+- `to_whom`: string value player name to receive the gift
 
 Give an amount of crystals to another player
 - the target player must be immediately in front of the current player, and they most be facing each other (opposite orientation)
-- 
+- the giving player must have sufficient crystals -- the amount to give, plus a cost (`10`)
+- the giving player must also have sufficient energy to do the transfer
+
+If giving can't be done for any reason, the result of the `give()` command will be `false`. If successful, returns `true`.
+
+## is_idle
+
+Usage: `is_idle()`
+
+Returns true if the current player's `state` (see `me.state`) is `idle`, otherwise `false`.
+
+Essentially the same as `me.state == "idle"`
+
 ## inspect
 
-- `inspect(x, y)`
+Usage: `inspect(x, y)`
+- `x`: integer value of the `x` position (horizontal / column)
+- `y`: integer value of the `y` position (vertical / row)
 
 Gives information about the grid cell at a specific location, e.g.:
 ```go
@@ -49,9 +65,10 @@ Gives information about the grid cell at a specific location, e.g.:
 {'x': 0, 'y': 0, 'crystals': 0, 'probot': None}
 ```
 
-- `inspect(name)`
+Usage: `inspect(name)`
+- `name`: name of another player to inspect
 
-can also be used with a player name instead of a location, but it will return the result based on where that player is:
+If used with a player name instead of a location, it will return the result based on where that player is located:
 ```go
 >>> inspect("xyzzy")
 {'x': 2, 'y': 5, 'crystals': 553, 'probot': {'name': 'xyzzy', 'state': 'collecting', ... }}
@@ -59,13 +76,24 @@ can also be used with a player name instead of a location, but it will return th
 
 ## me
 
+Usage: `me`
+
 Gives info about the current player / probot
 
 This is a little different in that it is not actually a command (callable), but rather an object with properties
 
+Properties:
+- `name`: name of the current player (as seen by others, "display name"). [settable]
+- `x`: current `x` position of the player [not settable]
+- `y`: current `y` position of the player [not settable]
+- `orientation`: current orientation (`N`, `S`, `E`, `W`) of the player [not settable]
+- `state`: current operating state of the player [not settable]
+
 ## move
 
-`move([dir])`
+Usage:
+- `move()`
+- `move(dir)`
  
 Move one space, if allowed (in bounds, and not currently occupied), and if the player has sufficient energy
 
