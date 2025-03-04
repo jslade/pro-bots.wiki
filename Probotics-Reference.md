@@ -42,6 +42,7 @@ Give an amount of crystals to another player
 - the target player must be immediately in front of the current player, and they most be facing each other (opposite orientation)
 - the giving player must have sufficient crystals -- the amount to give, plus a cost (`10`)
 - the giving player must also have sufficient energy to do the transfer
+- both the giver and receiver must be idle.
 
 If giving can't be done for any reason, the result of the `give()` command will be `false`. If successful, returns `true`.
 
@@ -116,6 +117,49 @@ Note: The `dir` parameter should be a string value, e.g. "forward". For convenie
 
 That allows writing `move(left)` instead of `move("left")`, which is just more convenient, especially why typing commands in the terminal
 
+## print
 
+Usage: `print(what)`
+- `what` - what to print (any string value)
 
- 
+Print a message to the terminal output. This is only visible to the current player. Very useful for tracking / debugging what's going on during program execution
+
+Example:
+```go
+>>> print("test")
+test
+
+>>> x := me.name
+>>> print(x)
+xyzzy
+
+>>> print("I am currently at (" + str(me.x) + "," + str(me.y) + ")")
+I am currently at (3,4)
+```
+
+## say
+
+Usage: `say(what, to_whom)`
+- `msg` - the message to send (any string value)
+- `to_whom` - the name of the target player to receive the message
+
+Send a message to another player.
+- the target player must be immediately in front of the sending player, though it doesn't matter what direction they are facing.
+- both the sender and receiver must be currently idle
+
+If the message can be sent, returns true, otherwise false.
+
+If the message is successfully sent, the sending player will receive a `on_said` event callbacks, and the receiving player will receive a `on_message` callback.
+
+## turn
+
+Usage: `turn(dir)`
+- `dir` - either `left` or `right`
+
+Causes the player to rotate in place 90 degrees, either to the left (counter-clockwise) or to the right (clockwise)
+
+# Event callbacks
+
+Certain events that occur in the game will cause a "callback" function to be invoked, if the player has defined a callback with the matching name. 
+
+For example
