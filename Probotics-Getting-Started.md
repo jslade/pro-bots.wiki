@@ -25,6 +25,12 @@ me
 me.name := "George"
 ```
 
+# Coding and scoring
+
+Since the point of the game is to learn some coding skills, executing code earns you points.
+
+All commands result in some points. Certain commands (especially those the involve interacting with other players) can earn you a lot more points. See `say()` and `give()`.
+
 # Sample Program
 
 This sample illustrates some of the basics of the language:
