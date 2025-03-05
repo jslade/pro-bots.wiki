@@ -54,3 +54,12 @@ while true {
 - assignment is done via `:=`
 - blocks are enclosed in '{' and '}'
 - a function / callable is just a block assigned to a variable
+
+# Some things to try:
+
+- write a function that turns the probot 180 degrees
+  - Hint: using the `turn()` command
+- write a function that makes a u-turn
+  - Hint: using the `move()` and `turn()` commands
+- write a function that moves forward until a space with crystals is found, then collect
+  - Hint: a combination of `move()`, `inspect()`, `collect()`
