@@ -162,4 +162,47 @@ Causes the player to rotate in place 90 degrees, either to the left (counter-clo
 
 Certain events that occur in the game will cause a "callback" function to be invoked, if the player has defined a callback with the matching name. 
 
-For example
+For example, when you `say()` something to another player, that player can know they received a message by creating a function called `on_message()`, like this:
+
+```go
+on_message := { (what, from_whom) 
+  print("got a message from " + from_whom +": "+what)
+}
+```
+
+## on_said
+
+Definition: `on_said(what, to_whom)`
+- `what` - the message that was sent (string)
+` `to_whom` - that name of the player that received it (string)
+
+## on_message
+
+Definition: `on_message(what, from_whom)`
+- `what` - the message that was received (string)
+- `from_whom` - the name of the player that sent it (string)
+
+## on_gave
+
+Definition: `on_gave(amount, to_whom)`
+- `amount` - the amount of crystals given (not including the cost of giving) (integer)
+` `to_whom` - that name of the player that received it
+
+## on_received
+
+Definition: `on_message(what, from_whom)`
+- `amount` - the amount of crystals received (integer)
+- `from_whom` - the name of the player that gave it
+
+## on_wakeup
+
+Definition: `on_wakeup()`
+
+Called periodically (~5 seconds or so) on a bot that is not doing anything.
+
+
+## on_idle
+
+Definition: `on_idle()`
+
+Called whenever the bot returns to the `idle` state
