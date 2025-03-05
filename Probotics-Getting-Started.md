@@ -63,3 +63,13 @@ while true {
   - Hint: using the `move()` and `turn()` commands
 - write a function that moves forward until a space with crystals is found, then collect
   - Hint: a combination of `move()`, `inspect()`, `collect()`
+
+# Some complex examples
+
+A lot of programming is based off of learning from others. Some sample code you might look at in the code viewer (Add `/code` to the end of the url)
+- `bot-walker`
+- `bot-giver`
+- `bot-tagger`
+
+
+
