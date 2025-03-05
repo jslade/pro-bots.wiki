@@ -46,14 +46,6 @@ Give an amount of crystals to another player
 
 If giving can't be done for any reason, the result of the `give()` command will be `false`. If successful, returns `true`.
 
-## is_idle
-
-Usage: `is_idle()`
-
-Returns true if the current player's `state` (see `me.state`) is `idle`, otherwise `false`.
-
-Essentially the same as `me.state == "idle"`
-
 ## inspect
 
 Usage: `inspect(x, y)`
@@ -74,6 +66,14 @@ If used with a player name instead of a location, it will return the result base
 >>> inspect("xyzzy")
 {'x': 2, 'y': 5, 'crystals': 553, 'probot': {'name': 'xyzzy', 'state': 'collecting', ... }}
 ```
+
+## is_idle
+
+Usage: `is_idle()`
+
+Returns true if the current player's `state` (see `me.state`) is `idle`, otherwise `false`.
+
+Essentially the same as `me.state == "idle"`
 
 ## me
 
@@ -116,6 +116,13 @@ Note: The `dir` parameter should be a string value, e.g. "forward". For convenie
 - `backward := "backward"`
 
 That allows writing `move(left)` instead of `move("left")`, which is just more convenient, especially why typing commands in the terminal
+
+## players
+
+Usage: `players()`
+
+Returns a list of all the players. Each item in the list is an object with similar details as can be obtained via `inspect()`
+
 
 ## print
 
